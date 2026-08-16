@@ -20,7 +20,7 @@
         </p>
         <div class="hero-actions">
             <a href="{{ url_for('register') }}" class="btn-primary">Create free account</a>
-            <a href="#features" class="btn-primary">See how it works</a>
+            <button type="button" class="btn-primary" data-video-modal-open="how-it-works-modal">See how it works</button>
         </div>
     </div>
     <div class="hero-visual">
@@ -51,6 +51,22 @@
         <span class="browser-mock-handle"></span>
     </div>
 </section>
+
+<div class="video-modal" id="how-it-works-modal" aria-hidden="true">
+    <div class="video-modal-backdrop" data-video-modal-close></div>
+    <div class="video-modal-dialog" role="dialog" aria-modal="true" aria-label="How Spendly works">
+        <button type="button" class="video-modal-close" data-video-modal-close aria-label="Close video">&times;</button>
+        <div class="video-modal-player">
+            {# TODO: swap this placeholder for the real demo video, e.g.
+               <video controls src="{{ url_for('static', filename='videos/demo.mp4') }}"></video>
+               or an <iframe> embed for YouTube / Vimeo. #}
+            <div class="video-placeholder">
+                <span class="video-placeholder-play">▶</span>
+                <p class="video-placeholder-text">Demo video coming soon</p>
+            </div>
+        </div>
+    </div>
+</div>
 
 <section class="features" id="features">
     <div class="features-inner">
